@@ -1,0 +1,25 @@
+.DS_Store
+.build/
+# Local session history, not project source.
+.remember/
+.swiftpm/
+DerivedData/
+build/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+QuotaGlance.app/
+# Generated from ios/project.yml by xcodegen; project.yml is the source of truth.
+ios/QuotaGlanceMobile.xcodeproj/
+
+.env
+.env.*
+*.pem
+*.p12
+*.mobileprovision
+*.p8
+*.key
+*.xcuserstate
+*.local
+*.log
+.deepsec/

@@ -1,0 +1,32 @@
+{
+  "user": {
+    "email": "someone@example.com",
+    "privy_did": "did:privy:example"
+  },
+  "organisation": {
+    "id": "org_123",
+    "slug": "example",
+    "name": "Example"
+  },
+  "subscription": {
+    "plan": "Ultra",
+    "tier": 3,
+    "monthly_charge": 200,
+    "monthly_credits": 220,
+    "current_period_end": "2026-08-21T17:17:16Z",
+    "credits_remaining": 44,
+    "rollover_credits": 12.5
+  },
+  "paid_service_access": {
+    "allowed": true,
+    "paid_access": true,
+    "organisation_id": "org_123",
+    "has_active_subscription": true,
+    "active_subscription_is_paid": true,
+    "subscription_tier": 3,
+    "subscription_monthly_charge": 200,
+    "subscription_credits_remaining": 44,
+    "purchased_credits_remaining": 30.19,
+    "total_usable_credits": 74.19
+  }
+}

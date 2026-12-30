@@ -1,0 +1,38 @@
+{
+  "usage": {
+    "name": "Weekly limit",
+    "used": "40",
+    "limit": "1000",
+    "resetAt": "2026-07-23T12:00:00.123456789Z"
+  },
+  "limits": [
+    {
+      "window": {
+        "duration": 300,
+        "timeUnit": "TIME_UNIT_MINUTE"
+      },
+      "detail": {
+        "remaining": "185",
+        "limit": "200",
+        "resetTime": "2026-07-18T15:00:00.123456789Z"
+      }
+    }
+  ],
+  "boosterWallet": {
+    "balance": {
+      "type": "BOOSTER",
+      "amount": "20000000000",
+      "amountLeft": "10000000000",
+      "unit": "UNIT_CURRENCY"
+    },
+    "monthlyChargeLimitEnabled": true,
+    "monthlyChargeLimit": {
+      "currency": "USD",
+      "priceInCents": "20000"
+    },
+    "monthlyUsed": {
+      "currency": "USD",
+      "priceInCents": "5000"
+    }
+  }
+}

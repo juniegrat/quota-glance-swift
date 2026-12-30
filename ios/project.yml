@@ -1,0 +1,73 @@
+name: QuotaGlanceMobile
+options:
+  bundleIdPrefix: local.quotaglance
+  deploymentTarget:
+    iOS: "18.0"
+packages:
+  # The Mac app and this app share one provider engine; QuotaCore is the SwiftPM package
+  # in the repository root.
+  QuotaCore:
+    path: ..
+targets:
+  QuotaGlanceMobile:
+    type: application
+    platform: iOS
+    sources: [Sources, Assets.xcassets]
+    dependencies:
+      - package: QuotaCore
+        product: QuotaCore
+      - target: QuotaGlanceWidget
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: QuotaGlance
+        UILaunchScreen: {}
+        # iPad is in TARGETED_DEVICE_FAMILY, and iPad multitasking requires all four
+        # orientations unless the app declares UIRequiresFullScreen.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # Best-effort top-up so the widget does not go stale while the app is closed.
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [local.quotaglance.mobile.refresh]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.quotaglance.mobile
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "6.0"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: 2534QMXQG6
+        CODE_SIGN_ENTITLEMENTS: Support/QuotaGlanceMobile.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+  QuotaGlanceWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+      # The widget renders snapshots the app already fetched; it holds no credentials.
+      - path: Sources/SharedSnapshotStore.swift
+    dependencies:
+      - package: QuotaCore
+        product: QuotaCore
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Balances
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.quotaglance.mobile.widget
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "6.0"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: 2534QMXQG6
+        CODE_SIGN_ENTITLEMENTS: Widget/QuotaGlanceWidget.entitlements
